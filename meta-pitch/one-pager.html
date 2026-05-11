@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Goo Goo Clash · Meta One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #06070d;
+    --ink: #f4f5fa;
+    --ink-2: #c2c5d6;
+    --ink-3: #8a8d9e;
+    --ink-4: #5b5e6f;
+    --accent: #FF5B3A;
+    --accent-2: #FFB84D;
+    --accent-3: #4D8AFF;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --display: 'Russo One', sans-serif;
+    --body: 'Chakra Petch', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #1a1c28; }
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    background:
+      radial-gradient(60vw 60vw at 0% 10%, rgba(60, 80, 220, 0.30), transparent 60%),
+      radial-gradient(55vw 55vw at 100% 30%, rgba(255, 91, 58, 0.20), transparent 60%),
+      radial-gradient(70vw 70vw at 50% 110%, rgba(120, 50, 200, 0.22), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    padding: 0.5in;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent 90%);
+  }
+
+  /* HEADER */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 1;
+  }
+  .head-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .head-logo .mark {
+    display: inline-block;
+    width: 20px; height: 20px;
+    background:
+      linear-gradient(135deg, var(--accent) 0%, var(--accent) 50%, transparent 50%),
+      linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+    background-size: 50% 50%;
+    background-repeat: no-repeat;
+    background-position: top left, bottom right;
+  }
+  .head-meta {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .head-meta .accent { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    max-width: 38ch;
+  }
+  .hero-img {
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background: #000;
+    position: relative;
+  }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.24em;
+    padding: 4px 8px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(10, 11, 19, 0.6);
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  .col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .block h2 {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .block p, .block li {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .block ul { padding: 0; list-style: none; }
+  .block li {
+    padding-left: 12px;
+    position: relative;
+  }
+  .block li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 7px;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+  .block strong { color: var(--ink); }
+
+  /* TEAM */
+  .team {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(10, 11, 19, 0.4);
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .team-credit {
+    flex: 1;
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .team-credit strong { color: var(--ink); }
+
+  /* ASK */
+  .ask {
+    margin-top: auto;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, rgba(255, 91, 58, 0.16), rgba(255, 91, 58, 0.04));
+    border: 1px solid rgba(255, 91, 58, 0.4);
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .ask-headline {
+    font-family: var(--display);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .ask-body {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+  .ask-contact {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ask-contact div { margin-bottom: 2px; }
+
+  /* FOOTER */
+  .foot {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    text-align: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PRINT */
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { padding: 0; background: var(--bg); }
+    .page { box-shadow: none; width: 100%; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="grid-bg"></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="head-logo">
+      <span class="mark"></span>
+      <span>GOO GOO / CLASH</span>
+    </div>
+    <div class="head-meta">
+      <span class="accent">SIGGRAPH 2026</span> · IMMERSIVE PAVILION · LA · 20–23 JUL
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">A Co-located Mixed Reality VE-Sport</div>
+      <h1>The floor <span class="accent">is</span> the game board.</h1>
+      <p class="hero-sub">Eight players. One physical 6m × 6m space. Quest 3 standalone — no PC tether, no external trackers, no controllers. The classic Snake mechanic, recontextualized as full-body co-located MR.</p>
+    </div>
+    <div class="hero-img">
+      <span class="hero-tag">QUEST 3 · MR PASSTHROUGH</span>
+      <img src="./idle-screen.png" alt="Goo Goo Clash gameplay" />
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Simul Players</div></div>
+    <div class="stat"><div class="stat-num">6m²</div><div class="stat-label">Shared Floor</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">External Trackers</div></div>
+    <div class="stat"><div class="stat-num">&lt;30ms</div><div class="stat-label">LAN Sync Latency</div></div>
+  </section>
+
+  <!-- TWO COLUMN -->
+  <section class="col-2">
+    <div class="block">
+      <h2>Why Meta should care</h2>
+      <ul>
+        <li><strong>Co-located MR thesis, shipped.</strong> The category Meta has been pushing since Connect 2023 — already validated by SIGGRAPH peer review.</li>
+        <li><strong>Quest 3 standalone, no asterisks.</strong> Consumer-grade hardware delivering an experience that today costs $200K+ in LBE installations.</li>
+        <li><strong>Passthrough as game surface.</strong> The floor becomes diegetic — a clean demo of MR-first design, not VR-with-windows.</li>
+        <li><strong>Spectator-inclusive.</strong> Live broadcast view solves VR's "isolation problem" — usable for retail, demos, Connect.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h2>What we're bringing</h2>
+      <ul>
+        <li><strong>Working build</strong> shown in the Pavilion · 8 Quest 3 headsets · local game server · spectator broadcast rig</li>
+        <li><strong>Production team</strong> traveling from Bangkok for the full SIGGRAPH week</li>
+        <li><strong>Press list</strong> already cultivated: UploadVR, Road to VR, Variety GamesBeat, IGN, Polygon, The Verge</li>
+        <li><strong>Open availability</strong> Sun Jul 19 – Fri Jul 24 for any co-marketing format Meta proposes</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <div class="team-credit">
+      <strong>Fortal Interactive</strong> — Bangkok studio, founded 2024.
+      CEO <strong>Sakolkorn Sakavee</strong> previously founded Bitkub, Thailand's largest digital asset exchange ($1B+).
+      Production led by <strong>Pinyo</strong> (Game Director, ex-Garena/Riot) and <strong>Ratchapon "Poom" Lungmart</strong> (AI Specialist & PM · ACMod research at CAMT, CMU · BU UK secondment 2026–27).
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section class="ask">
+    <div>
+      <div class="ask-headline">The ask is open.</div>
+      <div class="ask-body">A short conversation about what shape of co-marketing fits Meta's plans for SIGGRAPH week — store activation, Connect 2026 consideration, social capture, developer case study, anything. We're already coming to LA.</div>
+    </div>
+    <div class="ask-contact">
+      <div>POOMXCHAPON@GMAIL.COM</div>
+      <div>LINKEDIN · /POOMXCHAPON</div>
+      <div>BANGKOK · UTC+7</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    A Fortal Interactive Production · One-Pager · 2026 · Confidential
+  </div>
+</div>
+</body>
+</html>

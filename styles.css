@@ -516,6 +516,23 @@ tbody tr:hover td { background: rgba(255, 91, 58, 0.04); }
   margin: 24px 0;
 }
 .callout h3 { color: var(--accent); margin-bottom: 12px; }
+.callout-warn {
+  background: linear-gradient(180deg, rgba(255, 122, 91, 0.08), rgba(255, 122, 91, 0.02));
+  border-color: rgba(255, 122, 91, 0.35);
+}
+.callout-warn h3 { color: #ff7a5b; }
+
+.meta-tier-h {
+  font-family: var(--mono);
+  font-size: 11px !important;
+  letter-spacing: 0.24em !important;
+  color: var(--accent-2) !important;
+  text-transform: uppercase;
+  margin-top: 36px !important;
+  margin-bottom: 16px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
 
 .timeline { position: relative; padding-left: 24px; }
 .timeline::before {

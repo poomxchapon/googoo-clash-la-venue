@@ -211,6 +211,95 @@ function renderRecommend(content) {
   );
 }
 
+function renderMetaPlay(content) {
+  const root = $('#metaPlay');
+  if (!content.metaPlay) return;
+  const m = content.metaPlay;
+  root.innerHTML = '';
+  root.append(
+    el('span', { class: 'eyebrow' }, m.eyebrow),
+    el('h2', {}, m.title),
+    el('p', { html: m.intro })
+  );
+  // Sequence callout
+  if (m.callout) {
+    const tl = el('div', { class: 'timeline' },
+      ...m.callout.steps.map((t) =>
+        el('div', { class: 'timeline-item' },
+          el('div', { class: 'timeline-when' }, t.when),
+          el('div', { class: 'timeline-what' },
+            el('strong', {}, t.what),
+            el('span', { html: t.detail || '' })
+          )
+        )
+      )
+    );
+    root.append(
+      el('div', { class: 'callout' },
+        el('h3', {}, m.callout.title),
+        tl
+      )
+    );
+  }
+  // Tier groups
+  for (const tier of m.tiers || []) {
+    root.append(
+      el('h3', { class: 'meta-tier-h' }, tier.tier),
+      el('div', { class: 'grid' },
+        ...tier.people.map((p) => {
+          const card = el('div', { class: 'card' });
+          card.append(
+            el('div', { class: 'card-title' }, p.name),
+            el('div', { class: 'card-sub' }, p.role),
+            el('p', { class: 'small', html: p.why })
+          );
+          const dl = el('dl');
+          dl.append(
+            el('div', { class: 'card-row' }, el('dt', {}, 'Channel'), el('dd', {}, p.channel)),
+            el('div', { class: 'card-row' }, el('dt', {}, 'Reply rate'), el('dd', {}, p.rate))
+          );
+          card.append(dl);
+          return card;
+        })
+      )
+    );
+  }
+  // Don't waste
+  if (m.dontWaste) {
+    root.append(
+      el('div', { class: 'callout callout-warn' },
+        el('h3', {}, m.dontWaste.title),
+        el('ul', { class: 'bullets' }, ...m.dontWaste.items.map((i) => el('li', { html: i })))
+      )
+    );
+  }
+  // Emails
+  if (m.emails) {
+    root.append(
+      el('h3', { class: 'meta-tier-h' }, m.emails.title),
+      el('p', { class: 'muted', html: m.emails.intro }),
+      el('div', { class: 'grid' },
+        ...m.emails.items.map((e) =>
+          el('div', { class: 'card' },
+            el('div', { class: 'card-sub' }, 'TO · ' + e.to),
+            el('div', { class: 'card-title', style: 'font-size:16px' }, e.subject),
+            el('p', { class: 'small', html: '"' + e.snippet + '"' })
+          )
+        )
+      )
+    );
+  }
+  // Checklist
+  if (m.okrr) {
+    root.append(
+      el('div', { class: 'callout' },
+        el('h3', {}, m.okrr.title),
+        el('ul', { class: 'bullets' }, ...m.okrr.items.map((i) => el('li', { html: i })))
+      )
+    );
+  }
+}
+
 function render(content) {
   document.title = content.meta.title;
   renderHero(content);
@@ -220,6 +309,7 @@ function render(content) {
   renderLogistics(content);
   renderTimeline(content);
   renderRecommend(content);
+  renderMetaPlay(content);
   document.body.classList.add('is-revealed');
 }
 
