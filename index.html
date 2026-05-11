@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goo Goo Clash · LA Venue Briefing</title>
+<meta name="description" content="Internal briefing — LA one-day playtest venue research for Goo Goo Clash, SIGGRAPH 2026 Immersive Pavilion." />
+<meta name="theme-color" content="#06070d" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- AURORA BACKGROUND -->
+<div class="aurora" aria-hidden="true">
+  <div class="aurora-grid"></div>
+</div>
+
+<!-- ============== LOGIN GATE ============== -->
+<div class="gate" id="gate" role="dialog" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <div class="gate-eyebrow">Restricted · Internal</div>
+    <div class="gate-title" id="gateTitle">Fortal Briefing</div>
+    <div class="gate-subtitle">LA venue research for Goo Goo Clash · SIGGRAPH 2026 playtest. Enter access key to continue.</div>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input
+        type="password"
+        id="gateInput"
+        class="gate-input"
+        placeholder="ACCESS KEY"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Access key"
+        required
+      />
+      <button type="submit" id="gateBtn" class="gate-button">Unlock Briefing</button>
+      <div class="gate-error" id="gateErr" role="alert"></div>
+    </form>
+    <div class="gate-foot">Fortal Interactive · Confidential</div>
+  </div>
+</div>
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <a class="nav-brand" href="#hero" aria-label="Goo Goo Clash">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="9" height="9" rx="2" fill="#FF5B3A"/>
+      <rect x="13" y="2" width="9" height="9" rx="2" fill="#FFFFFF" fill-opacity=".18"/>
+      <rect x="2" y="13" width="9" height="9" rx="2" fill="#FFFFFF" fill-opacity=".18"/>
+      <rect x="13" y="13" width="9" height="9" rx="2" fill="#FF5B3A"/>
+    </svg>
+    <span>GOO GOO / CLASH</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#tldr">TL;DR</a>
+    <a href="#venues">Venues</a>
+    <a href="#compare">Compare</a>
+    <a href="#logistics">Logistics</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#recommend">Pick</a>
+  </nav>
+  <span class="nav-tag">LA · JUL 2026</span>
+</header>
+
+<!-- ============== MAIN ============== -->
+<main>
+  <section class="hero" id="hero"></section>
+  <section id="tldr"></section>
+  <section id="venues"></section>
+  <section id="compare"></section>
+  <section id="logistics"></section>
+  <section id="timeline"></section>
+  <section id="recommend"></section>
+</main>
+
+<footer>
+  <span>Goo Goo Clash · A Fortal Interactive Production</span>
+  <span class="accent">SIGGRAPH 2026 · LA · 20–23 JUL</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
